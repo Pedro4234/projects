@@ -76,5 +76,30 @@ public class Board {
             }
         }
     }
+
+    public int charToCoord(String 2char) {
+        //takes 2char string, turns to chars , turns chars to file and rank and return integer position on the board
+
+        String sFile = 2char.split("")[0];
+
+        String sRank = 2char.split("")[1];
+
+        int file =  sFile - 'a';
+
+        int rank =  sRank - '1';
+
+        return (8 * rank )+ file;
+        
+    }
+
+    public void MovePiece(String move) {
+        //gets string of piece movement e.g e2e4
+        int initialPos = charToCoord(move.split("")[0]); // split is wrong here, i need to figure out how to pulrey split it down the middle not between ""
+        int finalPos = charToCoord(move.split("")[1]);
+        char pieceMoved = squares[initialPos]; // takes the piece in the first return , holds it, replaces it in the arr with '.' 
+        squares[initialPos] = '.';
+        squares[finalPos] = pieceMoved;  
+        whiteToMove = !whiteToMove; // change turn
+    }
     
 }
